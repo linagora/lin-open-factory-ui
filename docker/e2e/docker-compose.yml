@@ -94,7 +94,7 @@ services:
       retries: 10
 
   lin-pulsar:
-    image: linagora/lin-pulsar:v0.3.5
+    image: linagora/lin-pulsar:v0.3.16
     container_name: lin-open-factory-lin-pulsar
     networks:
       - lin-open-factory-e2e-network
