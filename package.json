@@ -44,19 +44,19 @@
   },
   "dependencies": {
     "@fontsource/inter": "5.3.0",
-    "@linagora/lin-pulsar-core": "0.1.6",
-    "@module-federation/enhanced": "2.9.2",
+    "@linagora/lin-pulsar-core": "0.1.13",
+    "@module-federation/enhanced": "2.9.4",
     "@quasar/extras": "2.1.0",
-    "axios": "1.21.0",
+    "axios": "1.21.1",
     "dayjs": "1.11.23",
     "interactjs": "1.10.28",
     "nunjucks": "3.2.4",
     "pinia": "4.1.0",
-    "quasar": "2.35.2",
+    "quasar": "2.35.6",
     "rxjs": "7.8.2",
-    "vue": "3.5.44",
-    "vue-i18n": "11.4.16",
-    "vue-router": "5.4.0"
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.23",
+    "vue-router": "5.5.1"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
