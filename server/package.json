@@ -20,18 +20,18 @@
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",
-    "@fastify/http-proxy": "11.6.5",
+    "@fastify/http-proxy": "11.7.1",
     "@fastify/oauth2": "8.3.2",
     "@fastify/session": "11.1.5",
-    "@fastify/static": "10.1.8",
-    "fastify": "5.12.7",
+    "@fastify/static": "11.0.0",
+    "fastify": "5.12.8",
     "node-pg-migrate": "9.0.0",
     "pg": "8.23.1"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "@types/pg": "8.23.1",
-    "prettier": "3.9.10",
+    "prettier": "3.10.1",
     "prettier-plugin-jsdoc": "1.8.1",
     "tsx": "4.23.15",
     "typescript": "6.0.3"
