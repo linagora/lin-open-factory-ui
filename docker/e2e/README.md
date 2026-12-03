@@ -13,7 +13,7 @@ task setup:e2e
 task start:e2e
 ```
 
-The `lin-pulsar` image is pulled from Docker Hub (`linagora/lin-pulsar:v0.3.5`), its version is pinned in `docker-compose.yml`.
+The `lin-pulsar` image is pulled from Docker Hub (`linagora/lin-pulsar:v0.3.16`), its version is pinned in `docker-compose.yml`.
 
 The SSO is LemonLDAP::NG, with its PostgreSQL database holding the test accounts (`admin` / `password`, `user1` /
 `password`, see `../init-db/init_db.sql`).
