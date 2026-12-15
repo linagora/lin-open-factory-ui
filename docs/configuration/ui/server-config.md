@@ -93,8 +93,8 @@
 | `http.trustProxy`       | Optional, `false` by default. See below                        |
 | `staticDir`             | Directory of the built SPA                                     |
 | `configJsonPath`        | SPA configuration served at `/config.json`                     |
-| `cache.html`            | `Cache-Control` of `index.html` and `/config.json`             |
-| `cache.assets`          | `Cache-Control` of the files under `/assets/`                  |
+| `cache.html`            | `Cache-Control` of the files that may change. See below        |
+| `cache.assets`          | `Cache-Control` of the fingerprinted files. See below          |
 | `contentSecurityPolicy` | Optional. `Content-Security-Policy` of `index.html`. See below |
 | `userContentPrefix`     | Optional, none by default. See below                           |
 
@@ -110,6 +110,19 @@ the server then receives HTTP, and without it, the session cookie (`secure` by d
 | `"10.0.0.1"`, `"10.0.0.0/8"`  | The proxies with these addresses (string or array)               |
 
 Prefer the addresses of the proxy to `true`.
+
+### `cache`
+
+| Parameter      | Files                                                                                                     |
+|----------------|-----------------------------------------------------------------------------------------------------------|
+| `cache.html`   | `index.html`, `/config.json` and the JavaScript files (`.js`, `.mjs`) outside `/assets/`                  |
+| `cache.assets` | The fingerprinted build output: the files under `/assets/` and `remoteEntry-<hash>.js`                    |
+
+The JavaScript files outside `/assets/` are not fingerprinted, and a deployment may replace them, such as the
+[ACL file](access-control.md): with `cache.html`, a change applies on the next page load. A missing one answers `404`,
+instead of `index.html` for the other paths.
+
+The other files of `staticDir` (design files, translations, images) are sent without `Cache-Control`.
 
 ### `contentSecurityPolicy`
 
