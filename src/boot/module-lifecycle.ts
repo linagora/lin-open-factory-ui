@@ -35,6 +35,10 @@ import { defineBoot } from '#q-app';
  * files declared in the application configuration are registered and loaded, and all lifecycle phases are executed
  * sequentially for each module.
  *
+ * When the configuration sets an ACL file (`aclFile`), it is resolved against the root of the application and loaded
+ * before the lifecycle phases: its `setup` runs, with the user set by the `auth` boot file, and its ACL functions are
+ * registered.
+ *
  * The boot process is asynchronous and blocks application startup until all lifecycle phases have been completed.
  *
  * @param boot - The framework-provided boot context; the router is used to register module routes.
@@ -46,5 +50,8 @@ export default defineBoot(async ({ router }): Promise<void> => {
     remotes: appConfig.remotes,
     modules: appConfig.modules,
     extraZones: appConfig.extraZones,
+    aclFile: appConfig.aclFile
+      ? new URL(appConfig.aclFile, window.location.origin).href
+      : undefined,
   });
 });

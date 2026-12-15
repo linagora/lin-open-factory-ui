@@ -56,6 +56,12 @@ export interface AppConfig {
   modules: string[];
   /** List of additional zone definition files to be loaded for the UI. */
   extraZones?: string[];
+  /**
+   * Path or URL of the ACL file, defining the ACL functions called by the `acl` rules of the module configurations,
+   * loaded at startup by lin-pulsar-core. It is resolved against the root of the application, not the current page, and
+   * must be served from the same origin. No ACL file is loaded when it is absent or empty.
+   */
+  aclFile?: string;
   /** List of design files to be loaded for the UI. */
   designFiles: string[];
 }

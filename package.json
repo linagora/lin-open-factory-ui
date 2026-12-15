@@ -28,7 +28,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{ts,js,cjs,mjs,vue}\" \"./server/src/**/*.ts\"",
+    "lint": "eslint -c ./eslint.config.js \"./src*/**/*.{ts,js,cjs,mjs,vue}\" \"./server/src/**/*.ts\" \"./server/tests/**/*.ts\"",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore --ignore-path .prettierignore",
     "format:check": "prettier --check \"src/**/*.{js,ts,vue,json,css,scss,md}\"",
@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "5.3.0",
-    "@linagora/lin-pulsar-core": "0.1.13",
+    "@linagora/lin-pulsar-core": "0.1.17",
     "@module-federation/enhanced": "2.9.4",
     "@quasar/extras": "2.1.0",
     "axios": "1.21.1",

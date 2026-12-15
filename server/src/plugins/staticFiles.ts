@@ -33,9 +33,20 @@ import type { ServerConfig } from '../config/schema.js';
 /** URL prefix of the assets. */
 const ASSETS_PREFIX = '/assets/';
 
+/** Extensions of the JavaScript files, such as the ACL file. */
+const JAVASCRIPT_EXTENSIONS = /\.m?js$/;
+
+/** Entry of the module federation, served at the root and fingerprinted by its plugin (`remoteEntry-[hash]`). */
+const REMOTE_ENTRY = /^remoteEntry-[\w-]+\.js$/;
+
 /**
  * Serves the SPA: static files from `staticDir`, `config.json` with `__APP_ENV__` substituted, and `index.html` for any
  * other `GET` so that the client-side router handles it.
+ *
+ * The JavaScript files (`.js`, `.mjs`) served outside `/assets/`, such as the ACL file, are not fingerprinted and may
+ * be replaced in a deployment: they get the `Cache-Control` of `index.html`, so that a change applies on the next page
+ * load, and a missing one answers 404 instead of `index.html`. The entry of the module federation
+ * (`remoteEntry-<hash>.js`) is fingerprinted: it gets the `Cache-Control` of the assets.
  *
  * The files under `userContentPrefix` are provided by the users, such as avatars: they are served without content
  * sniffing and fully sandboxed, so that a file carrying a script, such as an SVG, cannot run anything when its URL is
@@ -73,12 +84,17 @@ export function registerStaticFiles(
         if (contentSecurityPolicy) {
           reply.header('Content-Security-Policy', contentSecurityPolicy);
         }
-      } else if (`/${path}`.startsWith(ASSETS_PREFIX)) {
+      } else if (
+        `/${path}`.startsWith(ASSETS_PREFIX) ||
+        REMOTE_ENTRY.test(path)
+      ) {
         reply.header('Cache-Control', assets);
       } else if (isUserContent(`/${path}`)) {
         reply.header('Cache-Control', 'no-cache');
         reply.header('X-Content-Type-Options', 'nosniff');
         reply.header('Content-Security-Policy', "default-src 'none'; sandbox");
+      } else if (JAVASCRIPT_EXTENSIONS.test(path)) {
+        reply.header('Cache-Control', html);
       }
     },
   });
@@ -93,10 +109,12 @@ export function registerStaticFiles(
   });
 
   app.setNotFoundHandler((request, reply) => {
+    const [pathname] = request.url.split('?');
     const isPageRequest =
       (request.method === 'GET' || request.method === 'HEAD') &&
       !request.url.startsWith(ASSETS_PREFIX) &&
-      !isUserContent(request.url);
+      !isUserContent(request.url) &&
+      !JAVASCRIPT_EXTENSIONS.test(pathname);
     if (isPageRequest) {
       return reply.sendFile('index.html');
     }
