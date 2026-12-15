@@ -30,11 +30,13 @@ You want to install and connect LinOpenFactoryUi to your environment.
 You want to configure and operate the platform.
 
 * UI customization (themes, translations)
+* Access control (ACL file)
 
 👉 Start here:
 
 * [configuration/ui/theming](configuration/ui/theming.md)
 * [configuration/ui/translations](configuration/ui/translations.md)
+* [configuration/ui/access-control](configuration/ui/access-control.md)
 
 ---
 

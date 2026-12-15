@@ -113,14 +113,18 @@ Prefer the addresses of the proxy to `true`.
 
 ### `cache`
 
-| Parameter      | Files                                                                                                     |
-|----------------|-----------------------------------------------------------------------------------------------------------|
-| `cache.html`   | `index.html`, `/config.json` and the JavaScript files (`.js`, `.mjs`) outside `/assets/`                  |
-| `cache.assets` | The fingerprinted build output: the files under `/assets/` and `remoteEntry-<hash>.js`                    |
+| Parameter      | Files                                                                                                                                      |
+|----------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `cache.html`   | `index.html`, `/config.json` and the JavaScript files (`.js`, `.mjs`) outside `/assets/`, except `remoteEntry-<hash>.js` and user content |
+| `cache.assets` | The fingerprinted build output: the files under `/assets/` and `remoteEntry-<hash>.js`                                                     |
 
 The JavaScript files outside `/assets/` are not fingerprinted, and a deployment may replace them, such as the
 [ACL file](access-control.md): with `cache.html`, a change applies on the next page load. A missing one answers `404`,
-instead of `index.html` for the other paths.
+instead of `index.html` for the other paths. Two exceptions:
+
+* `remoteEntry-<hash>.js`, the entry of the module federation, is fingerprinted: it gets `cache.assets`.
+* A JavaScript file under [`userContentPrefix`](#usercontentprefix) is user content: it is served sandboxed, with
+  `Cache-Control: no-cache`, like any file under this prefix.
 
 The other files of `staticDir` (design files, translations, images) are sent without `Cache-Control`.
 

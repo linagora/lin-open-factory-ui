@@ -14,7 +14,7 @@ pages and tabs through configuration (modules, design files, translations).
 
 The image ships a minimal `config.json` (home page only), used when no configuration is given. To add pages, mount
 your own `config.json` at `/app/spa/config.json`, with the files it references (`/app/spa/modules`,
-`/app/spa/design`, `/app/spa/i18n`).
+`/app/spa/design`, `/app/spa/i18n`, and the ACL file `/app/spa/acl.js` when it sets `aclFile`).
 
 > The **SSO** (LemonLDAP::NG) and the **LinID API** are provided and configured by the project that uses this UI. The
 > development and E2E environments start their own SSO; the E2E environment also starts a fake of the LinID API.
@@ -123,8 +123,10 @@ Authentication requires certificate configuration.
 * Theme customization
 * Branding
 * Externalized translations (i18n)
+* Access control (ACL file)
 
-> See: [docs/configuration/ui/](docs/configuration/ui/theming.md)
+> See: [docs/configuration/ui/](docs/configuration/ui/theming.md) and
+> [docs/configuration/ui/access-control](docs/configuration/ui/access-control.md)
 
 ---
 
